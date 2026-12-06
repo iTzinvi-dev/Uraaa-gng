@@ -59,6 +59,88 @@ function card(member, index) {
   </article>`;
 }
 
+function sceneSVG(name) {
+  const scenes = {
+    couch: `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#16130f"/>
+      <rect x="18" y="22" width="70" height="54" fill="#241c16"/>
+      <circle cx="148" cy="42" r="14" fill="#f4efe6" opacity=".85"/>
+      <rect x="28" y="118" width="144" height="46" rx="8" fill="#d8ff3e"/>
+      <rect x="40" y="108" width="28" height="28" rx="6" fill="#f4efe6"/>
+      <rect x="132" y="108" width="28" height="28" rx="6" fill="#f4efe6"/>
+      <rect x="86" y="132" width="22" height="34" rx="3" fill="#141406"/>
+      <circle cx="97" cy="140" r="3" fill="#ff2f78"/>
+    </svg>`,
+    signal: `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#120c10"/>
+      <circle cx="100" cy="100" r="64" fill="none" stroke="#ff2f78" stroke-width="2" opacity=".35"/>
+      <circle cx="100" cy="100" r="42" fill="none" stroke="#ff2f78" stroke-width="2" opacity=".6"/>
+      <circle cx="100" cy="100" r="18" fill="#ff2f78"/>
+      <rect x="148" y="36" width="28" height="46" rx="4" fill="#f4efe6"/>
+      <rect x="154" y="42" width="16" height="24" fill="#141406"/>
+      <circle cx="162" cy="74" r="2" fill="#d8ff3e"/>
+    </svg>`,
+    game: `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#10140c"/>
+      <rect x="28" y="78" width="144" height="58" rx="26" fill="#d8ff3e"/>
+      <circle cx="68" cy="107" r="7" fill="#141406"/>
+      <circle cx="132" cy="100" r="5" fill="#ff2f78"/>
+      <circle cx="148" cy="114" r="5" fill="#141406"/>
+      <path d="M92 40h16l8 22H84z" fill="#f4efe6"/>
+      <rect x="78" y="148" width="44" height="10" fill="#ff2f78"/>
+    </svg>`,
+    plan: `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#14160f"/>
+      <g transform="rotate(-8 100 110)">
+        <rect x="42" y="36" width="116" height="132" fill="#f4efe6"/>
+        <path d="M58 68h84M58 86h70M58 104h76M58 122h48" stroke="#141406" stroke-width="3"/>
+        <circle cx="128" cy="128" r="12" fill="none" stroke="#ff2f78" stroke-width="3"/>
+      </g>
+    </svg>`,
+    bill: `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#16120e"/>
+      <path d="M62 24h76l8 14v128l-12-8-12 8-12-8-12 8-12-8-12 8V38z" fill="#f4efe6"/>
+      <path d="M78 62h44M78 78h36M78 94h40M78 110h28" stroke="#141406" stroke-width="3"/>
+      <rect x="78" y="124" width="44" height="12" fill="#d8ff3e"/>
+    </svg>`,
+    door: `<svg viewBox="0 0 200 200" aria-hidden="true">
+      <rect width="200" height="200" fill="#0e1418"/>
+      <circle cx="146" cy="42" r="16" fill="#f4efe6"/>
+      <circle cx="154" cy="40" r="14" fill="#0e1418"/>
+      <rect x="58" y="48" width="64" height="120" fill="#1c2420"/>
+      <path d="M70 56h40v104H70z" fill="#8ef0c8"/>
+      <circle cx="100" cy="112" r="3" fill="#141406"/>
+      <rect x="46" y="168" width="108" height="8" fill="#f4efe6" opacity=".35"/>
+    </svg>`,
+  };
+  return scenes[name] || scenes.couch;
+}
+
+function joke(item, index) {
+  return `<article class="slip reveal" style="animation-delay:${index * 50}ms">
+    <p class="slip-tag">${esc(item.tag)}</p>
+    <h3>${esc(item.who)}</h3>
+    <p>${esc(item.line)}</p>
+  </article>`;
+}
+
+function tilt(value) {
+  return /^-?\d+(\.\d+)?deg$/.test(value) ? value : "0deg";
+}
+
+function polaroid(item, index) {
+  const scene = ["couch", "signal", "game", "plan", "bill", "door"].includes(item.scene)
+    ? item.scene
+    : "couch";
+  return `<figure class="polaroid reveal" style="--tilt:${tilt(item.tilt)};animation-delay:${index * 60}ms">
+    <div class="polaroid-shot">${sceneSVG(scene)}</div>
+    <figcaption>
+      <strong>${esc(item.caption)}</strong>
+      <span>${esc(item.detail)}</span>
+    </figcaption>
+  </figure>`;
+}
+
 function poster(item, index) {
   return `<article class="poster art-${esc(item.art)} reveal" style="animation-delay:${index * 60}ms">
     <div class="poster-art" aria-hidden="true"></div>
@@ -175,6 +257,22 @@ function render() {
           ${site.vibe.posters.map(poster).join("")}
         </div>
       </section>
+
+      <section class="lore" id="lore">
+        <header class="section-head">
+          <p class="index">${esc(site.lore.index)}</p>
+          <div class="section-head-row">
+            <h2>${esc(site.lore.title)} <em>${esc(site.lore.titleEm)}</em></h2>
+            <p class="lede">${esc(site.lore.lede)} <span class="whisper">${esc(site.lore.hint)}</span></p>
+          </div>
+        </header>
+        <div class="slips">${site.lore.jokes.map(joke).join("")}</div>
+        <div class="wall-head">
+          <p class="index">${esc(site.lore.wall.kicker)}</p>
+          <p class="lede">${esc(site.lore.wall.note)}</p>
+        </div>
+        <div class="wall">${site.lore.wall.shots.map(polaroid).join("")}</div>
+      </section>
     </main>
     <footer class="footer" id="footer">
       <p class="index">${esc(site.footer.index)}</p>
@@ -287,6 +385,8 @@ function bind() {
     });
   }
 
+  bindEgg();
+
   if (!fine) return;
 
   document.documentElement.classList.add("has-cursor");
@@ -296,7 +396,7 @@ function bind() {
     const point = `translate3d(${event.clientX}px, ${event.clientY}px, 0)`;
     if (cursor) cursor.style.transform = point;
     if (dot) dot.style.transform = point;
-    const hot = event.target instanceof Element && event.target.closest("a, button, .card, .poster");
+    const hot = event.target instanceof Element && event.target.closest("a, button, .card, .poster, .polaroid, .wordmark");
     cursor?.classList.toggle("hot", Boolean(hot));
     const px = (event.clientX / window.innerWidth - 0.5).toFixed(4);
     const py = (event.clientY / window.innerHeight - 0.5).toFixed(4);
@@ -314,6 +414,51 @@ function bind() {
     cardNode.addEventListener("pointerleave", () => {
       cardNode.style.transform = "";
     });
+  });
+}
+
+function bindEgg() {
+  const secret = String(site.egg?.secret || "uraa").toLowerCase();
+  let buffer = "";
+  let cooling = false;
+
+  const burst = () => {
+    if (cooling) return;
+    cooling = true;
+    const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const layer = document.createElement("div");
+    layer.className = "egg-layer";
+    if (!reduce) {
+      (site.egg?.bits || []).forEach((bit, index) => {
+        const chip = document.createElement("span");
+        chip.className = "egg-bit";
+        chip.setAttribute("aria-hidden", "true");
+        chip.textContent = bit;
+        chip.style.left = `${6 + ((index * 19) % 86)}%`;
+        chip.style.animationDelay = `${(index % 7) * 0.07}s`;
+        chip.style.fontSize = `${1.05 + (index % 3) * 0.4}rem`;
+        if (index % 2) chip.style.color = "#ff2f78";
+        layer.appendChild(chip);
+      });
+    }
+    const toast = document.createElement("p");
+    toast.className = "egg-toast";
+    toast.setAttribute("role", "status");
+    toast.textContent = site.egg?.toast || "ashtesi bro.";
+    layer.appendChild(toast);
+    document.body.appendChild(layer);
+    window.setTimeout(() => {
+      layer.remove();
+      cooling = false;
+    }, reduce ? 1400 : 2300);
+  };
+
+  document.querySelector(".brand")?.addEventListener("click", burst);
+  document.querySelector(".wordmark")?.addEventListener("click", burst);
+  window.addEventListener("keydown", (event) => {
+    if (event.metaKey || event.ctrlKey || event.altKey || event.key.length !== 1) return;
+    buffer = (buffer + event.key.toLowerCase()).slice(-secret.length);
+    if (buffer === secret) burst();
   });
 }
 

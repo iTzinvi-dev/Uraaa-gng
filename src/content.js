@@ -157,8 +157,116 @@ export const site = {
       },
     ],
   },
+  lore: {
+    index: "05 — Gang Lore",
+    title: "Inside the",
+    titleEm: "chat.",
+    lede: "Running gags from a crew that answers. Nobody is the villain. Everybody is late at least once.",
+    hint: "Tap the URAA mark. Or type the name.",
+    jokes: [
+      {
+        tag: "01:47",
+        who: "invi",
+        line: "The phone rings once. invi is already mid-sentence, like the crew just walked back into a conversation that never hung up.",
+      },
+      {
+        tag: "On my way",
+        who: "the sofa",
+        line: "“On my way.” Shoes are by the door. The person is still horizontal. Ashtesi, theoretically.",
+      },
+      {
+        tag: "Last game",
+        who: "rage",
+        line: "rage says last game like a promise. The lobby hears “ar ekta” and understands the sun is on its own.",
+      },
+      {
+        tag: "The plan",
+        who: "FHT",
+        line: "FHT sends times, a pin, and a backup pin. Six replies say “ashtesi bro.” Six different clocks actually arrive.",
+      },
+      {
+        tag: "The bill",
+        who: "Ratul",
+        line: "The bill hits the table. Before the awkward reach starts, Ratul has split it so the night stays easy.",
+      },
+      {
+        tag: "The archive",
+        who: "amirun",
+        line: "amirun quotes a bit from a Tuesday nobody else dated. The chat goes feral, because the lore was filed correctly.",
+      },
+      {
+        tag: "The door",
+        who: "waamu",
+        line: "Goodbyes start at midnight. waamu is still on the door like the night signed something. The crew stays. Obviously.",
+      },
+      {
+        tag: "The chat",
+        who: "all six",
+        line: "Three topics, one voice note, and somebody asking who is actually outside. That is not chaos. That is the house style.",
+      },
+    ],
+    wall: {
+      kicker: "The wall",
+      note: "No camera roll. Just the scenes this crew keeps retelling.",
+      shots: [
+        {
+          scene: "couch",
+          tilt: "-2.4deg",
+          caption: "On my way",
+          detail: "Sent from the sofa. Shoes: a theory. ETA: ashtesi.",
+        },
+        {
+          scene: "signal",
+          tilt: "1.8deg",
+          caption: "One ring",
+          detail: "invi already picked up. The story was in progress.",
+        },
+        {
+          scene: "game",
+          tilt: "-1.6deg",
+          caption: "Last game",
+          detail: "rage, officially. The lobby heard ar ekta.",
+        },
+        {
+          scene: "plan",
+          tilt: "2.2deg",
+          caption: "Napkin plan",
+          detail: "FHT timed it. The crew freestyled the arrival.",
+        },
+        {
+          scene: "bill",
+          tilt: "-1.2deg",
+          caption: "Split clean",
+          detail: "Ratul did the math. amirun will remember the total.",
+        },
+        {
+          scene: "door",
+          tilt: "2deg",
+          caption: "Still here",
+          detail: "waamu has the door. The goodbye can wait.",
+        },
+      ],
+    },
+  },
+  egg: {
+    secret: "uraa",
+    toast: "ashtesi bro.",
+    bits: [
+      "URAA",
+      "ashtesi",
+      "ar ekta",
+      "last game",
+      "on my way",
+      "invi",
+      "FHT",
+      "rage",
+      "Ratul",
+      "amirun",
+      "waamu",
+    ],
+  },
   footer: {
-    index: "05 — Sign-off",
+    index: "06 — Sign-off",
     signoff: "Uraa",
     signoffEm: "forever.",
     line: "If the group chat goes quiet, it isn't us.",
@@ -169,6 +277,7 @@ export const site = {
     { label: "Figures", href: "#figures" },
     { label: "Story", href: "#story" },
     { label: "Vibe", href: "#vibe" },
+    { label: "Lore", href: "#lore" },
   ],
   socials: [
     {
