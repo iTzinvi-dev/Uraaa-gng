@@ -6,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: read
+  contents: write
   pages: write
   id-token: write
 
@@ -38,9 +38,48 @@ jobs:
         with:
           path: dist
 
+      - name: Publish dist to gh-pages
+        run: |
+          set -euo pipefail
+          site="${RUNNER_TEMP}/site"
+          pub="${RUNNER_TEMP}/gh-pages"
+          rm -rf "$site" "$pub"
+          mkdir -p "$site"
+          cp -a dist/. "$site/"
+          touch "$site/.nojekyll"
+
+          git clone --quiet "https://github.com/${GITHUB_REPOSITORY}.git" "$pub"
+          header="$(git config --local --get http.https://github.com/.extraheader)"
+          git -C "$pub" config http.https://github.com/.extraheader "$header"
+
+          cd "$pub"
+          if git ls-remote --exit-code --heads origin gh-pages >/dev/null; then
+            git fetch --quiet origin gh-pages
+            git checkout --quiet -B gh-pages FETCH_HEAD
+            find . -mindepth 1 -maxdepth 1 ! -name .git -exec rm -rf {} +
+          else
+            git checkout --quiet --orphan gh-pages
+            git rm -rfq . || true
+          fi
+
+          cp -a "$site"/. .
+          git add -A
+          if git diff --cached --quiet; then
+            echo "gh-pages already matches this build."
+            exit 0
+          fi
+
+          GIT_AUTHOR_NAME="github-actions[bot]" \
+          GIT_AUTHOR_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
+          GIT_COMMITTER_NAME="github-actions[bot]" \
+          GIT_COMMITTER_EMAIL="41898282+github-actions[bot]@users.noreply.github.com" \
+          git commit -m "Publish site"
+          git push origin gh-pages
+
   deploy:
     needs: build
     runs-on: ubuntu-latest
+    continue-on-error: true
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
